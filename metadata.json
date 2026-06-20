@@ -1,0 +1,6 @@
+{
+  "name": "Aurum Accounting",
+  "description": "Premium editorial financial-advisory and CPA accounting platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

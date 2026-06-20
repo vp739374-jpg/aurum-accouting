@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Font Family Definitions */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Custom Color Tokens */
+  --color-canvas: #ffffff;
+  --color-obsidian-ink: #010110;
+  --color-carbon: #111117;
+  --color-graphite: #22222a;
+  --color-fog: #73737c;
+  --color-ash: #d9d9d9;
+  --color-iris-pulse: #635bff;
+  --color-deep-teal: #072723;
+
+  /* Spacing Scale Helpers (if needed directly in tailwind classes) */
+  --spacing-70: 17.5rem; /* 70px */
+}
+
+/* Custom Base / Global Styles */
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-obsidian-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styles to match the prestige feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #73737c;
+}
+
+/* Custom visual helper for halftone dots pattern specified in the design guide rules */
+.dotted-pattern {
+  background-image: radial-gradient(circle, #d9d9d9 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Extra utility for tight-tracked Display heading (weights, tracking, leading style) */
+.display-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.07;
+}
+
+/* Secondary sans headers */
+.sans-tight {
+  letter-spacing: -0.02em;
+}
+
