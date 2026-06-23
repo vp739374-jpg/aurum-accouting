@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
@@ -6,29 +7,62 @@ import ServicesGrid from "./components/ServicesGrid";
 import TaxEstimator from "./components/TaxEstimator";
 import WhyChooseUs from "./components/WhyChooseUs";
 import Footer from "./components/Footer";
-import { Check, X, Calendar, Sparkles, Star } from "lucide-react";
+import { Check, X, Loader2, Sparkles, Star } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
 
 export default function App() {
   useSmoothScroll();
   const [activeTab, setActiveTab] = useState<string>("home");
   const [consultModalOpen, setConsultModalOpen] = useState(false);
   const [isBooked, setIsBooked] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [bookingName, setBookingName] = useState("");
   const [bookingEmail, setBookingEmail] = useState("");
   const [bookingDate, setBookingDate] = useState("2026-06-25");
   const [bookingTime, setBookingTime] = useState("10:00");
 
-  const handleBookingSubmit = (e: React.FormEvent) => {
+  const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!bookingName || !bookingEmail) return;
-    setIsBooked(true);
-    setTimeout(() => {
-      setIsBooked(false);
-      setBookingName("");
-      setBookingEmail("");
-      setConsultModalOpen(false);
-    }, 3200);
+
+    setIsSending(true);
+    setSendError(null);
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          name: bookingName,
+          from_name: bookingName,
+          from_email: bookingEmail,
+          phone: "",
+          service: "CPA Strategy Consultation",
+          time: `${bookingDate} at ${bookingTime} UTC`,
+          submitted_at: new Date().toLocaleString(),
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+
+      setIsBooked(true);
+      setTimeout(() => {
+        setIsBooked(false);
+        setBookingName("");
+        setBookingEmail("");
+        setSendError(null);
+        setConsultModalOpen(false);
+      }, 3200);
+    } catch (err) {
+      console.error("EmailJS error:", err);
+      setSendError("Failed to send your request. Please try again or email us directly.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const pageTransition = {
@@ -335,13 +369,25 @@ export default function App() {
                     </span>
                     <motion.button
                       type="submit"
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.97 }}
-                      className="bg-obsidian-ink hover:opacity-90 text-white font-medium text-xs px-6 py-3 rounded-full shrink-0 transition-colors cursor-pointer"
+                      disabled={isSending}
+                      whileHover={isSending ? {} : { scale: 1.03 }}
+                      whileTap={isSending ? {} : { scale: 0.97 }}
+                      className="bg-obsidian-ink hover:opacity-90 disabled:opacity-60 text-white font-medium text-xs px-6 py-3 rounded-full shrink-0 transition-colors cursor-pointer inline-flex items-center gap-2"
                     >
-                      Confirm Appointment
+                      {isSending ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          Sending…
+                        </>
+                      ) : (
+                        "Confirm Appointment"
+                      )}
                     </motion.button>
                   </div>
+
+                  {sendError && (
+                    <p className="text-[11px] text-red-500 text-right mt-1 font-sans">{sendError}</p>
+                  )}
 
                 </form>
               )}
