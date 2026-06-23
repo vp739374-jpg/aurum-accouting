@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Firebase
+functions/lib/
+functions/node_modules/
+.firebase/
